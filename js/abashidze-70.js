@@ -58,8 +58,12 @@ function displayRecipient(recipient) {
       element.classList.replace("smaller-name", "tiny-name");
     }
 
-    if (name.length > 12) {
+    if (name.length > 11) {
       element.classList.replace("tiny-name", "smallest-name");
+    }
+
+    if (name.length > 12) {
+      element.classList.replace("smallest-name", "smallest-possible");
     }
   }
 
