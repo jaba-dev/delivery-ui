@@ -19,8 +19,53 @@ const nextButton = document.getElementById("next-slide");
 const slideCounter = document.getElementById("slide-counter");
 
 const suggestions = document.getElementById("recipient-suggestions");
+const clearButton = document.getElementById("clear-recipient");
 
 let currentSlide = 0;
+
+// Display recipient information
+function displayRecipient(recipient) {
+  const { entrance, floor, apartment, firstName, lastName } = recipient;
+
+  // Display information on slides
+  document.getElementById("display-entrance").textContent = entrance;
+  document.getElementById("display-floor").textContent = floor;
+  document.getElementById("display-apartment").textContent = apartment;
+
+  const firstNameDisplay = document.getElementById("display-first-name");
+  const lastNameDisplay = document.getElementById("display-last-name");
+
+  firstNameDisplay.textContent = firstName;
+  lastNameDisplay.textContent = lastName;
+
+  // Reduce font size if either name is longer than 10 characters
+  firstNameDisplay.classList.remove("small-name");
+  lastNameDisplay.classList.remove("small-name");
+
+  if (firstName.length > 10 || lastName.length > 10) {
+    firstNameDisplay.classList.add("small-name");
+    lastNameDisplay.classList.add("small-name");
+  }
+
+  // Enter presentation mode
+  document.body.classList.add("presentation-mode");
+
+  recipientForm.hidden = true;
+  carousel.hidden = false;
+
+  // Start from first slide
+  currentSlide = 0;
+  showSlide(currentSlide);
+}
+
+// Check localStorage on page load/reload
+const lastRecipient = JSON.parse(
+  localStorage.getItem("lastRecipient") || "null"
+);
+
+if (lastRecipient) {
+  displayRecipient(lastRecipient);
+}
 
 // Find matching recipients when entrance or floor changes
 function findRecipients() {
@@ -71,7 +116,7 @@ recipientForm.addEventListener("submit", (event) => {
   const firstName = firstNameInput.value.trim();
   const lastName = lastNameInput.value.trim();
 
-  // Save recipient to localStorage
+  // Create recipient object
   const recipient = {
     firstName,
     lastName,
@@ -80,6 +125,7 @@ recipientForm.addEventListener("submit", (event) => {
     apartment,
   };
 
+  // Save recipient to localStorage
   const recipients = JSON.parse(localStorage.getItem("recipients") || "[]");
 
   // Avoid saving an identical record twice
@@ -98,35 +144,16 @@ recipientForm.addEventListener("submit", (event) => {
     localStorage.setItem("recipients", JSON.stringify(recipients));
   }
 
-  // Display information on slides
-  document.getElementById("display-entrance").textContent = entrance;
-  document.getElementById("display-floor").textContent = floor;
-  document.getElementById("display-apartment").textContent = apartment;
+  // Save as the last submitted recipient
+  localStorage.setItem("lastRecipient", JSON.stringify(recipient));
 
-  const firstNameDisplay = document.getElementById("display-first-name");
-  const lastNameDisplay = document.getElementById("display-last-name");
-
-  firstNameDisplay.textContent = firstName;
-  lastNameDisplay.textContent = lastName;
-
-  // Reduce font size if either name is longer than 10 characters
-  firstNameDisplay.classList.remove("small-name");
-  lastNameDisplay.classList.remove("small-name");
-
-  if (firstName.length > 10 || lastName.length > 10) {
-    firstNameDisplay.classList.add("small-name");
-    lastNameDisplay.classList.add("small-name");
-  }
-
-  // Enter presentation mode
-  document.body.classList.add("presentation-mode");
-
-  recipientForm.hidden = true;
-  carousel.hidden = false;
-
-  // Start from first slide
-  currentSlide = 0;
-  showSlide(currentSlide);
+  // Display recipient
+  displayRecipient(recipient);
+  entranceInput.value = "";
+  floorInput.value = "";
+  apartmentInput.value = "";
+  firstNameInput.value = "";
+  lastNameInput.value = "";
 });
 
 // Display selected slide
@@ -148,4 +175,14 @@ nextButton.addEventListener("click", () => {
   currentSlide = (currentSlide + 1) % slides.length;
 
   showSlide(currentSlide);
+});
+
+// Clear recipient and return to form
+clearButton.addEventListener("click", () => {
+  localStorage.removeItem("lastRecipient");
+
+  document.body.classList.remove("presentation-mode");
+
+  carousel.hidden = true;
+  recipientForm.hidden = false;
 });

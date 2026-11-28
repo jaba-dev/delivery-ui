@@ -201,3 +201,16 @@ body.presentation-mode #recipient-carousel {
 .suggestion:hover {
   background: #e5e5e5;
 }
+
+#clear-recipient {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  background: #444444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  opacity: 0.05;
+}
