@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/common.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <header>
+      <div class="hamburger" id="hamburger">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </div>
+    </header>
+    <aside id="navDrawer" class="nav-drawer">
+      <nav>
+        <ul class="nav-links">
+          <li>
+            <a href="./index.html">Home</a>
+          </li>
+          <li>
+            <a href="./abashidze-70.html">70</a>
+          </li>
+          <li>
+            <a href="./floors.html">floors</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <section class="order-section">
+        <div class="order-input-container">
+          <input
+            type="text"
+            id="order-input"
+            maxlength="3"
+            autocomplete="off"
+          />
+
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <div class="selected-order-container">
+          <div class="wolt-text">
+            <span>W</span>
+            <span>o</span>
+            <span>l</span>
+            <span>t</span>
+          </div>
+          <div id="selected-order" class="selected-order"></div>
+          <div class="wolt-text">
+            <span> W </span>
+            <span>o</span>
+            <span>l</span>
+            <span>t</span>
+          </div>
+        </div>
+
+        <button id="clear-order" type="button">Clear</button>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>&copy; 2026</p>
+    </footer>
+    <script src="./js/common.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>

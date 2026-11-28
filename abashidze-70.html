@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/common.css" />
+    <link rel="stylesheet" href="./css/abashidze-70.css" />
+  </head>
+  <body>
+    <header>
+      <div class="hamburger" id="hamburger">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </div>
+    </header>
+    <aside id="navDrawer" class="nav-drawer">
+      <nav>
+        <ul class="nav-links">
+          <li>
+            <a href="./index.html">Home</a>
+          </li>
+          <li>
+            <a href="./abashidze-70.html">70</a>
+          </li>
+          <li>
+            <a href="./floors.html">floors</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <!-- Recipient form -->
+    <form id="recipient-form">
+      <label for="entrance">Entrance</label>
+      <select id="entrance" required>
+        <option value="">Select entrance</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+
+      <label for="floor">Floor</label>
+      <select id="floor" required>
+        <option value="">Select floor</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+        <option value="13">13</option>
+        <option value="14">14</option>
+        <option value="15">15</option>
+        <option value="16">16</option>
+        <option value="17">17</option>
+        <option value="18">18</option>
+        <option value="19">19</option>
+        <option value="20">20</option>
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+        <option value="25">25</option>
+      </select>
+
+      <label for="apartment">Apartment number</label>
+      <input
+        type="text"
+        id="apartment"
+        placeholder="Enter apartment number"
+        required
+      />
+
+      <label for="first-name">First name</label>
+      <input
+        type="text"
+        id="first-name"
+        placeholder="Enter first name"
+        autocomplete="off"
+        required
+      />
+
+      <label for="last-name">Last name</label>
+      <input
+        type="text"
+        id="last-name"
+        placeholder="Enter last name"
+        autocomplete="off"
+        required
+      />
+
+      <div id="recipient-suggestions" class="suggestions"></div>
+
+      <button type="submit" id="submit-recipient">Submit</button>
+    </form>
+
+    <!-- Three-slide presentation -->
+    <div id="recipient-carousel" hidden>
+      <div class="carousel-track">
+        <div class="carousel-slide active">
+          <h2>სად.</h2>
+          <div id="display-entrance"></div>
+
+          <h2>სართ.</h2>
+          <div id="display-floor"></div>
+        </div>
+
+        <div class="carousel-slide">
+          <h2>ბინ.</h2>
+          <div id="display-apartment"></div>
+        </div>
+
+        <div class="carousel-slide recipient-slide">
+          <h2>ვისთან?</h2>
+          <div id="display-first-name"></div>
+          <div id="display-last-name"></div>
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <button type="button" id="previous-slide">←</button>
+        <!-- <span id="slide-counter">1 / 3</span> -->
+        <button type="button" id="next-slide">→</button>
+      </div>
+    </div>
+    <footer class="footer">
+      <p>&copy; 2026</p>
+    </footer>
+    <script src="./js/common.js"></script>
+    <script src="./js/abashidze-70.js"></script>
+  </body>
+</html>
