@@ -38,14 +38,33 @@ function displayRecipient(recipient) {
   firstNameDisplay.textContent = firstName;
   lastNameDisplay.textContent = lastName;
 
-  // Reduce font size if either name is longer than 10 characters
-  firstNameDisplay.classList.remove("small-name");
-  lastNameDisplay.classList.remove("small-name");
+  function adjustNameSize(element, name) {
+    element.classList.remove(
+      "small-name",
+      "smaller-name",
+      "tiny-name",
+      "smallest-name"
+    );
 
-  if (firstName.length > 10 || lastName.length > 10) {
-    firstNameDisplay.classList.add("small-name");
-    lastNameDisplay.classList.add("small-name");
+    if (name.length > 5) {
+      element.classList.add("small-name");
+    }
+
+    if (name.length > 7) {
+      element.classList.replace("small-name", "smaller-name");
+    }
+
+    if (name.length > 9) {
+      element.classList.replace("smaller-name", "tiny-name");
+    }
+
+    if (name.length > 12) {
+      element.classList.replace("tiny-name", "smallest-name");
+    }
   }
+
+  adjustNameSize(firstNameDisplay, firstName);
+  adjustNameSize(lastNameDisplay, lastName);
 
   // Enter presentation mode
   document.body.classList.add("presentation-mode");

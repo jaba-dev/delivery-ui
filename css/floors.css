@@ -9,10 +9,14 @@
 #floor-select {
   padding: 12px;
   font-size: 20px;
-  border: 1px solid #eee;
-  color: #e5e7eb;
+  border: 1px solid #f8f9fa;
+  color: #fafafa;
   outline: none;
   border-radius: 8px;
+}
+
+#floor-select option {
+  color: initial;
 }
 
 #floor-display {

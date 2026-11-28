@@ -128,18 +128,21 @@ body.presentation-mode #recipient-carousel {
   /* padding: 25px 15px; */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* justify-content: center; */
+  padding-top: 120px;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
+  text-align: center;
 }
 
 .carousel-slide h2 {
-  font-size: 36px;
+  font-size: 40px;
   margin: 10px 0;
 }
 
-.recipient-slide h2 {
-  opacity: 0.5;
+.recipient-slide .heading-container h2 {
+  opacity: 0.8;
+  margin-bottom: 80px;
 }
 
 .carousel-slide div {
@@ -153,6 +156,18 @@ body.presentation-mode #recipient-carousel {
 
 .carousel-slide div.small-name {
   font-size: 45px !important;
+}
+
+.carousel-slide div.smaller-name {
+  font-size: 40px !important;
+}
+
+.carousel-slide div.tiny-name {
+  font-size: 35px !important;
+}
+
+.carousel-slide div.smallest-name {
+  font-size: 30px !important;
 }
 
 .carousel-controls {
