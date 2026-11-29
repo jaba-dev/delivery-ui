@@ -60,5 +60,4 @@ clearButton.addEventListener("click", () => {
   orderInput.value = "";
   suggestions.innerHTML = "";
   selectedOrder.textContent = "";
-  orderInput.focus();
 });

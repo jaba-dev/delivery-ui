@@ -135,8 +135,12 @@ body.presentation-mode #recipient-carousel {
   text-align: center;
 }
 
+#carousel-slide-entrance-floor {
+  padding-top: 40px;
+}
+
 .carousel-slide h2 {
-  font-size: 50px;
+  font-size: 70px;
   margin: 10px 0;
 }
 
@@ -152,6 +156,10 @@ body.presentation-mode #recipient-carousel {
   /* font-size: clamp(40px, 14vh, 120px); */
   font-weight: 800;
   line-height: 1;
+}
+
+.dont-know {
+  font-size: 90px !important;
 }
 
 .carousel-slide div.small-name {
@@ -219,6 +227,20 @@ body.presentation-mode #recipient-carousel {
 
 .suggestion:hover {
   background: #e5e5e5;
+}
+
+.delete-recipient {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 18px;
+  padding: 2px 7px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.delete-recipient:hover {
+  color: #aaa;
 }
 
 #clear-recipient {

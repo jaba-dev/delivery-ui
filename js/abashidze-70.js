@@ -30,7 +30,12 @@ function displayRecipient(recipient) {
   // Display information on slides
   document.getElementById("display-entrance").textContent = entrance;
   document.getElementById("display-floor").textContent = floor;
-  document.getElementById("display-apartment").textContent = apartment;
+  const apartmentEl = document.getElementById("display-apartment");
+  apartmentEl.textContent = apartment;
+
+  if (apartment.length > 6) {
+    apartmentEl.classList.add("dont-know");
+  }
 
   const firstNameDisplay = document.getElementById("display-first-name");
   const lastNameDisplay = document.getElementById("display-last-name");
@@ -110,15 +115,52 @@ function findRecipients() {
 
     option.classList.add("suggestion");
 
-    option.textContent = `${recipient.firstName} ${recipient.lastName} — Apartment ${recipient.apartment}`;
+    // Recipient information
+    const recipientName = document.createElement("span");
 
-    option.addEventListener("click", () => {
+    recipientName.textContent = `${recipient.firstName} ${recipient.lastName} — Apartment ${recipient.apartment}`;
+
+    // Delete button
+    const deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.classList.add("delete-recipient");
+
+    // Select recipient
+    recipientName.addEventListener("click", () => {
       apartmentInput.value = recipient.apartment;
       firstNameInput.value = recipient.firstName;
       lastNameInput.value = recipient.lastName;
 
       suggestions.innerHTML = "";
     });
+
+    // Delete recipient from localStorage
+    deleteButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const updatedRecipients = JSON.parse(
+        localStorage.getItem("recipients") || "[]"
+      ).filter(
+        (item) =>
+          !(
+            item.firstName === recipient.firstName &&
+            item.lastName === recipient.lastName &&
+            item.entrance === recipient.entrance &&
+            item.floor === recipient.floor &&
+            item.apartment === recipient.apartment
+          )
+      );
+
+      localStorage.setItem("recipients", JSON.stringify(updatedRecipients));
+
+      // Remove suggestion immediately
+      option.remove();
+    });
+
+    option.appendChild(recipientName);
+    option.appendChild(deleteButton);
 
     suggestions.appendChild(option);
   });

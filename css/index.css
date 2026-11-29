@@ -38,6 +38,8 @@ wolt light: #00BCE1
   /* height: 260px; */
   /* justify-content: space-between; */
   /* background-color: orange; */
+  justify-content: flex-end;
+  padding-bottom: 15px;
 }
 
 .selected-order-container .wolt-text .first-letter {
