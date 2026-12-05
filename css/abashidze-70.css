@@ -6,10 +6,6 @@ colors:
 #444444
 */
 
-body.presentation-mode {
-  /* background-color: orange; */
-}
-
 body.presentation-mode header,
 body.presentation-mode .navbar,
 body.presentation-mode .sidebar,
@@ -159,7 +155,7 @@ body.presentation-mode #recipient-carousel {
 }
 
 .dont-know {
-  font-size: 90px !important;
+  font-size: 80px !important;
 }
 
 .carousel-slide div.small-name {
@@ -249,9 +245,9 @@ body.presentation-mode #recipient-carousel {
   left: 50%;
   transform: translateX(-50%);
   font-size: 20px;
-  background: #444444;
+  background: #6a6969;
   color: white;
   border: none;
   border-radius: 8px;
-  opacity: 0.05;
+  opacity: 0.03;
 }

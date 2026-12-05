@@ -1,3 +1,5 @@
+/* Floors container */
+
 .floors-container {
   display: flex;
   flex-direction: column;
@@ -19,10 +21,115 @@
   color: initial;
 }
 
+.floor-word {
+  font-weight: 800;
+  font-size: 70px;
+}
+
 #floor-display {
-  font-size: clamp(150px, 35vh, 400px);
+  /* font-size: clamp(150px, 35vh, 400px); */
   font-size: clamp(170px, 40vh, 450px);
-  margin-top: 80px;
+  /* margin-top: 30px; */
   font-weight: 800;
   line-height: 1;
+}
+
+/* ==================================
+   Additional information drawer
+================================== */
+
+/* Drawer toggle button */
+
+.info-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: #f5f5f5;
+  border: 1px solid #f5f5f5;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.when-expanded {
+  border-color: #282828;
+  background-color: #222;
+}
+
+.info-toggle span {
+  width: 18px;
+  height: 2px;
+  background: #f5f5f5;
+  border-radius: 2px;
+}
+
+.when-expanded span {
+  background: #282828;
+}
+
+/* Drawer panel */
+
+.info-drawer {
+  position: fixed;
+  bottom: 18.4px;
+  right: -1px;
+  width: 100%;
+  /* height: 15vh; */
+  /* padding: 80px 20px 20px; */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #222;
+  border-left: 1px solid #444;
+  z-index: 1000;
+  opacity: 1;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+/* Open drawer */
+
+.info-drawer.active {
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* Drawer label */
+
+.info-drawer label {
+  color: #eee;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Word selector */
+
+#word-select {
+  width: 100%;
+  padding: 12px;
+  font-size: 50px;
+  /* border: 1px solid #555; */
+  border-radius: 8px;
+  background: inherit;
+  color: #fff;
+  outline: none;
+  border: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+#word-select option {
+  color: initial;
+  text-align: center;
 }

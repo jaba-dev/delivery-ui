@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Floors</title>
     <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/floors.css" />
   </head>
+
   <body>
     <header>
       <div class="hamburger" id="hamburger">
@@ -15,6 +16,8 @@
         <span class="line"></span>
       </div>
     </header>
+
+    <!-- Main navigation drawer -->
     <aside id="navDrawer" class="nav-drawer">
       <nav>
         <ul class="nav-links">
@@ -31,6 +34,7 @@
       </nav>
     </aside>
 
+    <!-- Floor display -->
     <div class="floors-container">
       <select id="floor-select">
         <option value="">Select floor</option>
@@ -61,12 +65,42 @@
         <option value="25">25</option>
       </select>
 
+      <div class="floor-word">სართ.</div>
       <div id="floor-display"></div>
     </div>
 
+    <!-- Additional information toggle -->
+    <button
+      type="button"
+      id="info-toggle"
+      class="info-toggle"
+      aria-label="Additional information"
+      aria-expanded="false"
+      aria-controls="info-drawer"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Independent additional information drawer -->
+    <div id="info-drawer" class="info-drawer">
+      <!-- <label for="word-select">Additional information</label> -->
+
+      <select id="word-select">
+        <option value="">...</option>
+        <option value="სართ.">Terminal</option>
+        <option value="სართული">Zion</option>
+        <option value="სართულზე">PASHA Bank</option>
+      </select>
+    </div>
+
+    <!-- Footer -->
     <footer class="footer">
       <p>&copy; 2026</p>
     </footer>
+
+    <!-- Scripts -->
     <script src="./js/common.js"></script>
     <script src="./js/floors.js"></script>
   </body>
